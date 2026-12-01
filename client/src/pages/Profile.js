@@ -186,16 +186,16 @@ const Profile = () => {
   };
 
   return (
-    <div style={{ maxWidth: '850px', margin: '2rem auto', padding: '0 1rem' }}>
+    <div style={{ maxWidth: '900px', margin: '1.75rem auto', padding: '0 1rem' }}>
       {/* User Header Profile Card */}
       <div
         style={{
-          background: '#fff',
-          borderRadius: '12px',
-          padding: '1.5rem 2rem',
-          border: '1px solid #fae8e0',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
-          marginBottom: '1.5rem',
+          background: '#faf8f5',
+          borderRadius: '14px',
+          padding: 'clamp(1.1rem, 3vw, 1.65rem)',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 2px 8px rgba(29, 53, 87, 0.05)',
+          marginBottom: '1.35rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -203,87 +203,123 @@ const Profile = () => {
           gap: '1rem',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
           <div
             style={{
               width: '56px',
               height: '56px',
               borderRadius: '50%',
               background: '#1d3557',
-              color: '#fff',
+              color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '1.5rem',
-              fontWeight: 'bold',
+              fontSize: '1.45rem',
+              fontWeight: '700',
+              border: '3px solid #ffe5e7',
             }}
           >
             {user?.name?.charAt(0).toUpperCase() || 'U'}
           </div>
           <div>
             {!isEditingName ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h2 style={{ margin: 0, color: '#1d3557' }}>{user?.name || 'Customer Profile'}</h2>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+                <h2 style={{ margin: 0, color: '#1d3557', fontSize: '1.4rem' }}>{user?.name || 'Customer Profile'}</h2>
                 <button
+                  type="button"
                   onClick={() => setIsEditingName(true)}
-                  style={{ background: 'none', border: 'none', color: '#e63946', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 'bold' }}
+                  style={{
+                    background: '#fff1f2',
+                    border: '1px solid #fecdd3',
+                    borderRadius: '6px',
+                    padding: '0.2rem 0.55rem',
+                    color: '#e63946',
+                    cursor: 'pointer',
+                    fontSize: '0.8rem',
+                    fontWeight: '700',
+                  }}
                 >
                   Edit
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleUpdateName} style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+              <form onSubmit={handleUpdateName} style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <input
                   type="text"
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
-                  style={{ padding: '0.35rem', borderRadius: '4px', border: '1px solid #ccc' }}
+                  style={{ padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
                   required
                 />
-                <button type="submit" style={{ padding: '0.35rem 0.6rem', background: '#2a9d8f', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                <button
+                  type="submit"
+                  style={{ padding: '0.4rem 0.7rem', background: '#1d3557', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem' }}
+                >
                   Save
                 </button>
-                <button type="button" onClick={() => setIsEditingName(false)} style={{ padding: '0.35rem 0.6rem', background: '#ccc', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+                <button
+                  type="button"
+                  onClick={() => setIsEditingName(false)}
+                  style={{ padding: '0.4rem 0.7rem', background: '#ffffff', color: '#475569', border: '1px solid #cbd5e1', borderRadius: '8px', cursor: 'pointer', fontSize: '0.84rem' }}
+                >
                   Cancel
                 </button>
               </form>
             )}
-            <p style={{ margin: '0.2rem 0 0 0', color: '#64748b', fontSize: '0.95rem' }}>{user?.email}</p>
+            <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.92rem' }}>{user?.email}</p>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={() => setShowPasswordForm(!showPasswordForm)}
           style={{
-            padding: '0.5rem 0.9rem',
+            padding: '0.52rem 0.95rem',
             background: '#1d3557',
-            color: '#fff',
+            color: '#ffffff',
             border: 'none',
-            borderRadius: '6px',
-            fontSize: '0.88rem',
+            borderRadius: '8px',
+            fontSize: '0.86rem',
             cursor: 'pointer',
-            fontWeight: 'bold',
+            fontWeight: '700',
           }}
         >
           {showPasswordForm ? 'Close Password Form' : 'Change Password'}
         </button>
       </div>
 
-      {message && <p style={{ color: 'seagreen', fontWeight: 'bold' }}>{message}</p>}
-      {error && <p style={{ color: 'crimson', fontWeight: 'bold' }}>{error}</p>}
-      {pwdMessage && <p style={{ color: 'seagreen', fontWeight: 'bold' }}>{pwdMessage}</p>}
-      {pwdError && <p style={{ color: 'crimson', fontWeight: 'bold' }}>{pwdError}</p>}
+      {message && (
+        <div style={{ padding: '0.65rem 1rem', borderRadius: '10px', background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0', fontWeight: '600', marginBottom: '1rem', fontSize: '0.9rem' }}>
+          {message}
+        </div>
+      )}
+      {error && (
+        <div style={{ padding: '0.65rem 1rem', borderRadius: '10px', background: '#ffe5e7', color: '#be123c', border: '1px solid #fecdd3', fontWeight: '600', marginBottom: '1rem', fontSize: '0.9rem' }}>
+          {error}
+        </div>
+      )}
+      {pwdMessage && (
+        <div style={{ padding: '0.65rem 1rem', borderRadius: '10px', background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0', fontWeight: '600', marginBottom: '1rem', fontSize: '0.9rem' }}>
+          {pwdMessage}
+        </div>
+      )}
+      {pwdError && (
+        <div style={{ padding: '0.65rem 1rem', borderRadius: '10px', background: '#ffe5e7', color: '#be123c', border: '1px solid #fecdd3', fontWeight: '600', marginBottom: '1rem', fontSize: '0.9rem' }}>
+          {pwdError}
+        </div>
+      )}
 
       {/* Change Password Form */}
       {showPasswordForm && (
         <form
           onSubmit={handleChangePassword}
           style={{
-            background: '#fff',
-            padding: '1.25rem',
-            borderRadius: '8px',
-            border: '1px solid #cbd5e1',
-            marginBottom: '1.5rem',
+            background: '#ffffff',
+            padding: '1.2rem',
+            borderRadius: '12px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 6px rgba(29, 53, 87, 0.04)',
+            marginBottom: '1.35rem',
             display: 'grid',
             gap: '0.75rem',
           }}
@@ -296,7 +332,7 @@ const Profile = () => {
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              style={{ flex: 1, padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ flex: '1 1 200px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#faf8f5' }}
             />
             <input
               type="password"
@@ -305,20 +341,20 @@ const Profile = () => {
               minLength={6}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              style={{ flex: 1, padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ flex: '1 1 200px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#faf8f5' }}
             />
           </div>
           <button
             type="submit"
             style={{
-              padding: '0.55rem',
+              padding: '0.55rem 1rem',
               background: '#e63946',
-              color: '#fff',
+              color: '#ffffff',
               border: 'none',
-              borderRadius: '4px',
-              fontWeight: 'bold',
+              borderRadius: '8px',
+              fontWeight: '700',
               cursor: 'pointer',
-              width: '160px',
+              width: 'fit-content',
             }}
           >
             Update Password
@@ -326,51 +362,53 @@ const Profile = () => {
         </form>
       )}
 
-      {/* Quick Stats & Order Dashboard Cards */}
+      {/* Pastel Quick Stats Cards */}
       <div
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '1rem',
-          marginBottom: '1.5rem',
+          marginBottom: '1.75rem',
         }}
       >
-        <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-          <div style={{ fontSize: '0.85rem', color: '#64748b' }}>Total Orders Placed</div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 'bold', color: '#1d3557', marginTop: '0.2rem' }}>
+        <div style={{ background: '#eef2ff', padding: '1.05rem', borderRadius: '12px', border: '1px solid #dbeafe' }}>
+          <div style={{ fontSize: '0.84rem', color: '#1d3557', fontWeight: '600' }}>Total Orders Placed</div>
+          <div style={{ fontSize: '1.55rem', fontWeight: '700', color: '#1d3557', marginTop: '0.25rem' }}>
             {stats.totalOrders}
           </div>
           <button
+            type="button"
             onClick={() => navigate('/my-orders')}
-            style={{ background: 'none', border: 'none', color: '#e63946', padding: 0, marginTop: '0.4rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer' }}
+            style={{ background: 'none', border: 'none', color: '#e63946', padding: 0, marginTop: '0.45rem', fontSize: '0.85rem', fontWeight: '700', cursor: 'pointer' }}
           >
             View Order History →
           </button>
         </div>
 
-        <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-          <div style={{ fontSize: '0.85rem', color: '#64748b' }}>Active / Live Orders</div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 'bold', color: '#0284c7', marginTop: '0.2rem' }}>
+        <div style={{ background: '#f5f3ff', padding: '1.05rem', borderRadius: '12px', border: '1px solid #ddd6fe' }}>
+          <div style={{ fontSize: '0.84rem', color: '#6d28d9', fontWeight: '600' }}>Active / Live Orders</div>
+          <div style={{ fontSize: '1.55rem', fontWeight: '700', color: '#6d28d9', marginTop: '0.25rem' }}>
             {stats.activeOrdersCount}
           </div>
           {stats.latestActiveOrder ? (
             <button
+              type="button"
               onClick={() => navigate(`/order-status/${stats.latestActiveOrder._id}`)}
-              style={{ background: 'none', border: 'none', color: '#0284c7', padding: 0, marginTop: '0.4rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer' }}
+              style={{ background: 'none', border: 'none', color: '#e63946', padding: 0, marginTop: '0.45rem', fontSize: '0.85rem', fontWeight: '700', cursor: 'pointer' }}
             >
               Track Order Live →
             </button>
           ) : (
-            <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block', marginTop: '0.4rem' }}>No order currently out for delivery.</span>
+            <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block', marginTop: '0.45rem' }}>No order currently out for delivery.</span>
           )}
         </div>
 
-        <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-          <div style={{ fontSize: '0.85rem', color: '#64748b' }}>Saved Addresses</div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 'bold', color: '#2a9d8f', marginTop: '0.2rem' }}>
+        <div style={{ background: '#f0fdf4', padding: '1.05rem', borderRadius: '12px', border: '1px solid #bbf7d0' }}>
+          <div style={{ fontSize: '0.84rem', color: '#166534', fontWeight: '600' }}>Saved Addresses</div>
+          <div style={{ fontSize: '1.55rem', fontWeight: '700', color: '#15803d', marginTop: '0.25rem' }}>
             {addresses.length}
           </div>
-          <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block', marginTop: '0.4rem' }}>
+          <span style={{ fontSize: '0.82rem', color: '#475569', display: 'block', marginTop: '0.45rem' }}>
             Default: {addresses.find((a) => a.isDefault)?.tag || 'None set'}
           </span>
         </div>
@@ -378,32 +416,33 @@ const Profile = () => {
 
       {/* Saved Favorite Pizzas */}
       <div style={{ marginBottom: '2rem' }}>
-        <h3 style={{ margin: '0 0 0.75rem 0', color: '#1d3557' }}>Saved Favorite Pizzas ❤️</h3>
+        <h3 style={{ margin: '0 0 0.8rem 0', color: '#1d3557', fontSize: '1.15rem' }}>Saved Favorite Pizzas ❤️</h3>
         {favorites.length === 0 ? (
-          <p style={{ color: '#666', background: '#fff', padding: '1rem', borderRadius: '8px', border: '1px solid #eee', fontSize: '0.9rem' }}>
+          <p style={{ color: '#64748b', background: '#faf8f5', padding: '1.1rem', borderRadius: '12px', border: '1px dashed #cbd5e1', fontSize: '0.9rem', margin: 0 }}>
             No favorite pizzas saved yet. Click ❤️ on any menu item or custom pizza to save it here for 1-click ordering!
           </p>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '0.85rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(245px, 1fr))', gap: '0.9rem' }}>
             {favorites.map((fav) => (
               <div
                 key={fav._id}
                 style={{
-                  background: '#fff',
+                  background: '#ffffff',
                   border: '1px solid #e2e8f0',
-                  borderRadius: '8px',
-                  padding: '0.85rem 1rem',
+                  borderRadius: '12px',
+                  padding: '0.95rem 1.05rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
+                  boxShadow: '0 2px 5px rgba(29, 53, 87, 0.03)',
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem' }}>
                     <strong style={{ color: '#1d3557' }}>{fav.name}</strong>
                     <strong style={{ color: '#e63946' }}>₹{fav.price}</strong>
                   </div>
-                  <p style={{ fontSize: '0.82rem', color: '#64748b', margin: '0.3rem 0 0.75rem 0' }}>
+                  <p style={{ fontSize: '0.82rem', color: '#64748b', margin: '0.35rem 0 0.8rem 0' }}>
                     {fav.description || `${fav.type === 'custom' ? 'Custom pizza creation' : 'Preset favorite'}`}
                   </p>
                 </div>
@@ -412,14 +451,15 @@ const Profile = () => {
                   <button
                     type="button"
                     onClick={() => handleAddFavToCart(fav)}
-                    style={{ flex: 1, padding: '0.4rem', background: '#e63946', color: '#fff', border: 'none', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.82rem', cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '0.45rem', background: '#e63946', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: '700', fontSize: '0.82rem', cursor: 'pointer' }}
                   >
                     + Add to Cart
                   </button>
                   <button
                     type="button"
                     onClick={() => handleRemoveFavorite(fav._id)}
-                    style={{ padding: '0.4rem 0.6rem', background: '#fee2e2', color: '#b91c1c', border: 'none', borderRadius: '4px', fontSize: '0.82rem', cursor: 'pointer' }}
+                    aria-label={`Remove ${fav.name} from favorites`}
+                    style={{ padding: '0.45rem 0.65rem', background: '#fff1f2', color: '#be123c', border: '1px solid #fecdd3', borderRadius: '8px', fontSize: '0.82rem', fontWeight: '700', cursor: 'pointer' }}
                   >
                     ✕
                   </button>
@@ -432,51 +472,55 @@ const Profile = () => {
 
       {/* Available Coupons Section */}
       <div style={{ marginBottom: '2rem' }}>
-        <h3 style={{ margin: '0 0 0.75rem 0', color: '#1d3557' }}>Available Promo Offers</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem' }}>
-          {AVAILABLE_COUPONS.map((coupon) => (
-            <div
-              key={coupon.code}
-              style={{
-                background: '#fff',
-                border: '1px dashed #e63946',
-                borderRadius: '8px',
-                padding: '0.85rem 1rem',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <div>
-                <strong style={{ color: '#e63946', fontSize: '1rem' }}>{coupon.code}</strong>
-                <div style={{ fontWeight: 'bold', fontSize: '0.85rem', color: '#1d3557', marginTop: '0.15rem' }}>{coupon.discount}</div>
-                <div style={{ fontSize: '0.78rem', color: '#64748b' }}>{coupon.desc}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleCopyCode(coupon.code)}
+        <h3 style={{ margin: '0 0 0.8rem 0', color: '#1d3557', fontSize: '1.15rem' }}>Available Promo Offers</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))', gap: '0.9rem' }}>
+          {AVAILABLE_COUPONS.map((coupon) => {
+            const isCopied = copiedCode === coupon.code;
+            return (
+              <div
+                key={coupon.code}
                 style={{
-                  padding: '0.35rem 0.65rem',
-                  background: copiedCode === coupon.code ? '#dcfce7' : '#f8fafc',
-                  color: copiedCode === coupon.code ? '#15803d' : '#1d3557',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontSize: '0.78rem',
-                  fontWeight: 'bold',
+                  background: '#faf8f5',
+                  border: '1px dashed #e63946',
+                  borderRadius: '12px',
+                  padding: '0.95rem 1.05rem',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '0.6rem',
                 }}
               >
-                {copiedCode === coupon.code ? 'Copied!' : 'Copy'}
-              </button>
-            </div>
-          ))}
+                <div>
+                  <strong style={{ color: '#e63946', fontSize: '1rem' }}>{coupon.code}</strong>
+                  <div style={{ fontWeight: '700', fontSize: '0.85rem', color: '#1d3557', marginTop: '0.15rem' }}>{coupon.discount}</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>{coupon.desc}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopyCode(coupon.code)}
+                  style={{
+                    padding: '0.4rem 0.72rem',
+                    background: isCopied ? '#dcfce7' : '#ffffff',
+                    color: isCopied ? '#15803d' : '#1d3557',
+                    border: `1px solid ${isCopied ? '#bbf7d0' : '#cbd5e1'}`,
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontSize: '0.78rem',
+                    fontWeight: '700',
+                  }}
+                >
+                  {isCopied ? 'Copied!' : 'Copy'}
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
 
       {/* Saved Delivery Addresses Section */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
         <div>
-          <h3 style={{ margin: 0, color: '#1d3557' }}>Saved Delivery Addresses</h3>
+          <h3 style={{ margin: 0, color: '#1d3557', fontSize: '1.15rem' }}>Saved Delivery Addresses</h3>
           <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.88rem' }}>
             Manage your home, office, and default delivery locations.
           </p>
@@ -485,13 +529,14 @@ const Profile = () => {
           type="button"
           onClick={() => setShowForm(!showForm)}
           style={{
-            padding: '0.55rem 1rem',
+            padding: '0.52rem 1rem',
             background: '#e63946',
-            color: '#fff',
+            color: '#ffffff',
             border: 'none',
-            borderRadius: '6px',
-            fontWeight: 'bold',
+            borderRadius: '8px',
+            fontWeight: '700',
             cursor: 'pointer',
+            fontSize: '0.86rem',
           }}
         >
           {showForm ? 'Cancel' : '+ Add Address'}
@@ -503,22 +548,22 @@ const Profile = () => {
         <form
           onSubmit={handleAddAddress}
           style={{
-            background: '#f8fafc',
-            padding: '1.25rem',
-            borderRadius: '8px',
-            border: '1px solid #cbd5e1',
-            marginBottom: '1.5rem',
+            background: '#faf8f5',
+            padding: '1.2rem',
+            borderRadius: '12px',
+            border: '1px solid #e2e8f0',
+            marginBottom: '1.35rem',
             display: 'grid',
             gap: '0.75rem',
           }}
         >
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <input
               type="text"
               placeholder="Address Tag (e.g. Home, Office)"
               value={newAddr.tag}
               onChange={(e) => setNewAddr({ ...newAddr, tag: e.target.value })}
-              style={{ width: '160px', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ flex: '0 1 170px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
             />
             <input
               type="text"
@@ -526,18 +571,18 @@ const Profile = () => {
               required
               value={newAddr.street}
               onChange={(e) => setNewAddr({ ...newAddr, street: e.target.value })}
-              style={{ flex: 1, padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ flex: '1 1 220px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
             />
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <input
               type="text"
               placeholder="City"
               required
               value={newAddr.city}
               onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-              style={{ flex: 1, padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ flex: '1 1 140px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
             />
             <input
               type="text"
@@ -545,7 +590,7 @@ const Profile = () => {
               required
               value={newAddr.state}
               onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
-              style={{ flex: 1, padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ flex: '1 1 140px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
             />
             <input
               type="text"
@@ -553,11 +598,11 @@ const Profile = () => {
               required
               value={newAddr.pincode}
               onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })}
-              style={{ width: '110px', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ flex: '0 1 120px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
             />
           </div>
 
-          <label style={{ fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}>
+          <label style={{ fontSize: '0.88rem', color: '#1d3557', display: 'flex', alignItems: 'center', gap: '0.45rem', cursor: 'pointer' }}>
             <input
               type="checkbox"
               checked={newAddr.isDefault}
@@ -569,13 +614,14 @@ const Profile = () => {
           <button
             type="submit"
             style={{
-              padding: '0.65rem',
+              padding: '0.6rem 1rem',
               background: '#1d3557',
-              color: '#fff',
+              color: '#ffffff',
               border: 'none',
-              borderRadius: '6px',
-              fontWeight: 'bold',
+              borderRadius: '8px',
+              fontWeight: '700',
               cursor: 'pointer',
+              width: 'fit-content',
             }}
           >
             Save Address
@@ -585,38 +631,39 @@ const Profile = () => {
 
       {/* Address List */}
       {loading ? (
-        <p style={{ color: '#666' }}>Loading addresses...</p>
+        <p style={{ color: '#64748b' }}>Loading addresses...</p>
       ) : addresses.length === 0 ? (
-        <p style={{ color: '#666', background: '#fff', padding: '1.5rem', borderRadius: '8px', textAlign: 'center', border: '1px solid #eee' }}>
+        <p style={{ color: '#64748b', background: '#faf8f5', padding: '1.5rem', borderRadius: '12px', textAlign: 'center', border: '1px dashed #cbd5e1' }}>
           No saved addresses yet. Click "+ Add Address" above to save your first location!
         </p>
       ) : (
-        <div style={{ display: 'grid', gap: '1rem', marginBottom: '2.5rem' }}>
+        <div style={{ display: 'grid', gap: '0.9rem', marginBottom: '2rem' }}>
           {addresses.map((addr) => (
             <div
               key={addr._id}
               style={{
-                background: '#fff',
-                border: addr.isDefault ? '2px solid #2a9d8f' : '1px solid #e2e8f0',
-                borderRadius: '8px',
-                padding: '1.1rem 1.25rem',
+                background: '#ffffff',
+                border: addr.isDefault ? '2px solid #1d3557' : '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '1.05rem 1.2rem',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 gap: '1rem',
+                boxShadow: '0 2px 5px rgba(29, 53, 87, 0.03)',
               }}
             >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <span
                     style={{
-                      background: '#1d3557',
-                      color: '#fff',
+                      background: '#eef2ff',
+                      color: '#1d3557',
                       fontSize: '0.75rem',
-                      fontWeight: 'bold',
-                      padding: '0.15rem 0.5rem',
-                      borderRadius: '4px',
+                      fontWeight: '700',
+                      padding: '0.18rem 0.55rem',
+                      borderRadius: '999px',
                     }}
                   >
                     {addr.tag || 'Home'}
@@ -627,35 +674,35 @@ const Profile = () => {
                         background: '#dcfce7',
                         color: '#15803d',
                         fontSize: '0.75rem',
-                        fontWeight: 'bold',
-                        padding: '0.15rem 0.5rem',
-                        borderRadius: '4px',
+                        fontWeight: '700',
+                        padding: '0.18rem 0.55rem',
+                        borderRadius: '999px',
                       }}
                     >
                       Default Address
                     </span>
                   )}
                 </div>
-                <div style={{ marginTop: '0.4rem', fontWeight: 'bold', color: '#334155' }}>{addr.street}</div>
+                <div style={{ marginTop: '0.4rem', fontWeight: '700', color: '#1d3557' }}>{addr.street}</div>
                 <div style={{ fontSize: '0.88rem', color: '#64748b' }}>
                   {addr.city}, {addr.state} - {addr.pincode}
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 {!addr.isDefault && (
                   <button
                     type="button"
                     onClick={() => handleSetDefault(addr._id)}
                     style={{
-                      padding: '0.4rem 0.75rem',
-                      background: '#fff',
-                      border: '1px solid #2a9d8f',
-                      color: '#2a9d8f',
-                      borderRadius: '4px',
+                      padding: '0.42rem 0.78rem',
+                      background: '#faf8f5',
+                      border: '1px solid #1d3557',
+                      color: '#1d3557',
+                      borderRadius: '8px',
                       cursor: 'pointer',
-                      fontSize: '0.85rem',
-                      fontWeight: 'bold',
+                      fontSize: '0.82rem',
+                      fontWeight: '700',
                     }}
                   >
                     Make Default
@@ -665,14 +712,14 @@ const Profile = () => {
                   type="button"
                   onClick={() => handleDeleteAddress(addr._id)}
                   style={{
-                    padding: '0.4rem 0.75rem',
-                    background: '#fee2e2',
-                    border: 'none',
-                    color: '#b91c1c',
-                    borderRadius: '4px',
+                    padding: '0.42rem 0.78rem',
+                    background: '#fff1f2',
+                    border: '1px solid #fecdd3',
+                    color: '#be123c',
+                    borderRadius: '8px',
                     cursor: 'pointer',
-                    fontSize: '0.85rem',
-                    fontWeight: 'bold',
+                    fontSize: '0.82rem',
+                    fontWeight: '700',
                   }}
                 >
                   Delete
@@ -686,9 +733,9 @@ const Profile = () => {
       {/* Account Management & Support Footer */}
       <div
         style={{
-          background: '#fff',
-          borderRadius: '8px',
-          padding: '1.25rem',
+          background: '#faf8f5',
+          borderRadius: '12px',
+          padding: '1.15rem 1.25rem',
           border: '1px solid #e2e8f0',
           display: 'flex',
           justifyContent: 'space-between',
@@ -697,31 +744,34 @@ const Profile = () => {
           gap: '1rem',
         }}
       >
-        <div style={{ display: 'flex', gap: '1rem' }}>
+        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
           <button
+            type="button"
             onClick={() => setActiveModal('support')}
-            style={{ background: 'none', border: 'none', color: '#1d3557', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem' }}
+            style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0.42rem 0.8rem', color: '#1d3557', cursor: 'pointer', fontWeight: '700', fontSize: '0.85rem' }}
           >
             Contact Support 📞
           </button>
           <button
+            type="button"
             onClick={() => setActiveModal('terms')}
-            style={{ background: 'none', border: 'none', color: '#1d3557', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem' }}
+            style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0.42rem 0.8rem', color: '#1d3557', cursor: 'pointer', fontWeight: '700', fontSize: '0.85rem' }}
           >
-            Terms & Conditions 📜
+            Terms &amp; Conditions 📜
           </button>
         </div>
 
         <button
+          type="button"
           onClick={() => setActiveModal('delete')}
           style={{
-            padding: '0.45rem 0.85rem',
-            background: '#fee2e2',
-            color: '#b91c1c',
+            padding: '0.45rem 0.9rem',
+            background: '#e63946',
+            color: '#ffffff',
             border: 'none',
-            borderRadius: '6px',
-            fontSize: '0.85rem',
-            fontWeight: 'bold',
+            borderRadius: '8px',
+            fontSize: '0.84rem',
+            fontWeight: '700',
             cursor: 'pointer',
           }}
         >
@@ -731,16 +781,16 @@ const Profile = () => {
 
       {/* Support Modal */}
       {activeModal === 'support' && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-          <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', maxWidth: '400px', width: '90%' }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(29, 53, 87, 0.4)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '1rem' }}>
+          <div style={{ background: '#ffffff', padding: '1.5rem', borderRadius: '14px', maxWidth: '400px', width: '100%', border: '1px solid #e2e8f0' }}>
             <h3 style={{ margin: '0 0 0.5rem 0', color: '#1d3557' }}>Contact PizzaCraft Support</h3>
-            <p style={{ color: '#555', fontSize: '0.9rem' }}>Need help with an order or account issue?</p>
-            <div style={{ fontSize: '0.9rem', lineHeight: '1.6', color: '#333', background: '#f8fafc', padding: '0.85rem', borderRadius: '6px' }}>
+            <p style={{ color: '#475569', fontSize: '0.9rem' }}>Need help with an order or account issue?</p>
+            <div style={{ fontSize: '0.9rem', lineHeight: '1.6', color: '#1d3557', background: '#faf8f5', padding: '0.85rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
               <div><strong>Email:</strong> support@pizzacraft.com</div>
               <div><strong>Phone:</strong> +91 1800-123-4567</div>
               <div><strong>Hours:</strong> 10:00 AM - 11:00 PM IST</div>
             </div>
-            <button onClick={() => setActiveModal(null)} style={{ marginTop: '1rem', width: '100%', padding: '0.5rem', background: '#1d3557', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
+            <button type="button" onClick={() => setActiveModal(null)} style={{ marginTop: '1rem', width: '100%', padding: '0.55rem', background: '#1d3557', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700' }}>
               Close
             </button>
           </div>
@@ -749,16 +799,16 @@ const Profile = () => {
 
       {/* Terms Modal */}
       {activeModal === 'terms' && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-          <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', maxWidth: '500px', width: '90%', maxHeight: '80vh', overflowY: 'auto' }}>
-            <h3 style={{ margin: '0 0 0.5rem 0', color: '#1d3557' }}>Terms & Conditions</h3>
-            <div style={{ fontSize: '0.85rem', color: '#555', lineHeight: '1.5' }}>
-              <p>1. Orders placed via PizzaCraft are subject to availability and kitchen operating hours.</p>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(29, 53, 87, 0.4)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '1rem' }}>
+          <div style={{ background: '#ffffff', padding: '1.5rem', borderRadius: '14px', maxWidth: '500px', width: '100%', maxHeight: '80vh', overflowY: 'auto', border: '1px solid #e2e8f0' }}>
+            <h3 style={{ margin: '0 0 0.5rem 0', color: '#1d3557' }}>Terms &amp; Conditions</h3>
+            <div style={{ fontSize: '0.85rem', color: '#475569', lineHeight: '1.55', background: '#faf8f5', padding: '0.85rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+              <p style={{ marginTop: 0 }}>1. Orders placed via PizzaCraft are subject to availability and kitchen operating hours.</p>
               <p>2. Promo codes must be applied before final payment. Discounts cannot be retroactively applied.</p>
               <p>3. Delivery times are estimates based on traffic and order queue volume.</p>
-              <p>4. Cancellations are valid within 2 minutes of placing an order.</p>
+              <p style={{ marginBottom: 0 }}>4. Cancellations are valid within 2 minutes of placing an order.</p>
             </div>
-            <button onClick={() => setActiveModal(null)} style={{ marginTop: '1rem', width: '100%', padding: '0.5rem', background: '#1d3557', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
+            <button type="button" onClick={() => setActiveModal(null)} style={{ marginTop: '1rem', width: '100%', padding: '0.55rem', background: '#1d3557', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700' }}>
               I Understand
             </button>
           </div>
@@ -767,17 +817,17 @@ const Profile = () => {
 
       {/* Delete Account Modal */}
       {activeModal === 'delete' && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-          <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', maxWidth: '400px', width: '90%', textAlign: 'center' }}>
-            <h3 style={{ margin: '0 0 0.5rem 0', color: '#b91c1c' }}>Delete Your Account?</h3>
-            <p style={{ color: '#555', fontSize: '0.9rem' }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(29, 53, 87, 0.45)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '1rem' }}>
+          <div style={{ background: '#ffffff', padding: '1.5rem', borderRadius: '14px', maxWidth: '400px', width: '100%', textAlign: 'center', border: '1px solid #e2e8f0' }}>
+            <h3 style={{ margin: '0 0 0.5rem 0', color: '#e63946' }}>Delete Your Account?</h3>
+            <p style={{ color: '#475569', fontSize: '0.9rem' }}>
               This action is permanent and will remove your saved addresses, account details, and preferences.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem' }}>
-              <button onClick={() => setActiveModal(null)} style={{ flex: 1, padding: '0.6rem', background: '#eee', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
+              <button type="button" onClick={() => setActiveModal(null)} style={{ flex: 1, padding: '0.6rem', background: '#faf8f5', color: '#1d3557', border: '1px solid #cbd5e1', borderRadius: '8px', cursor: 'pointer', fontWeight: '700' }}>
                 Cancel
               </button>
-              <button onClick={handleDeleteAccount} style={{ flex: 1, padding: '0.6rem', background: '#b91c1c', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
+              <button type="button" onClick={handleDeleteAccount} style={{ flex: 1, padding: '0.6rem', background: '#e63946', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700' }}>
                 Yes, Delete
               </button>
             </div>

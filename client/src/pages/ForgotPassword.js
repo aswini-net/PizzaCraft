@@ -16,10 +16,10 @@ const ForgotPassword = () => {
 
     try {
       const { data } = await API.post('/auth/forgot-password', { email });
-      setMessage(data.message || 'If an account exists, a password reset link has been sent.');
+      setMessage(data.message || 'Password reset link sent to your email.');
       setEmail('');
     } catch (err) {
-      setError(err.response?.data?.message || 'Could not send reset email.');
+      setError(err.response?.data?.message || 'Could not send reset link.');
     } finally {
       setLoading(false);
     }
@@ -29,31 +29,56 @@ const ForgotPassword = () => {
     <div
       style={{
         minHeight: '100vh',
-        background: '#fff9f5',
+        background: '#faf8f5',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1.5rem',
+        padding: 'clamp(1rem, 4vw, 2rem)',
+        boxSizing: 'border-box',
       }}
     >
       <div
         style={{
           width: '100%',
-          maxWidth: '420px',
+          maxWidth: '430px',
           background: '#ffffff',
-          borderRadius: '12px',
-          padding: '2.5rem 2rem',
-          boxShadow: '0 10px 25px rgba(0,0,0,0.06)',
-          border: '1px solid #fae8e0',
+          borderRadius: '14px',
+          padding: 'clamp(1.5rem, 4vw, 2.25rem)',
+          boxShadow: '0 8px 24px rgba(29, 53, 87, 0.06)',
+          border: '1px solid #e2e8f0',
+          boxSizing: 'border-box',
         }}
       >
         {/* Brand Header */}
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <h1 style={{ margin: 0, color: '#1d3557', fontSize: '2.2rem', fontWeight: '800' }}>
-            PizzaCraft 🍕
+        <div
+          style={{
+            textAlign: 'center',
+            marginBottom: '1.65rem',
+            padding: '1rem',
+            borderRadius: '12px',
+            background: '#faf8f5',
+            border: '1px solid #f1f5f9',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-block',
+              padding: '0.2rem 0.65rem',
+              borderRadius: '999px',
+              background: '#eef2ff',
+              color: '#1d3557',
+              fontSize: '0.75rem',
+              fontWeight: '700',
+              marginBottom: '0.45rem',
+            }}
+          >
+            Account Recovery
+          </span>
+          <h1 style={{ margin: 0, color: '#1d3557', fontSize: '1.85rem', fontWeight: '800' }}>
+            Forgot Password 🍕
           </h1>
-          <p style={{ margin: '0.4rem 0 0 0', color: '#666', fontSize: '0.95rem' }}>
-            Reset your password and get back to pizza time.
+          <p style={{ margin: '0.35rem 0 0 0', color: '#64748b', fontSize: '0.9rem' }}>
+            Enter your registered email to receive a reset link.
           </p>
         </div>
 
@@ -62,10 +87,12 @@ const ForgotPassword = () => {
             style={{
               background: '#dcfce7',
               color: '#15803d',
-              padding: '0.75rem',
-              borderRadius: '6px',
+              border: '1px solid #bbf7d0',
+              padding: '0.75rem 0.9rem',
+              borderRadius: '10px',
               fontSize: '0.88rem',
-              marginBottom: '1.25rem',
+              fontWeight: '600',
+              marginBottom: '1.15rem',
               textAlign: 'center',
             }}
           >
@@ -76,12 +103,14 @@ const ForgotPassword = () => {
         {error && (
           <div
             style={{
-              background: '#fee2e2',
-              color: '#b91c1c',
-              padding: '0.75rem',
-              borderRadius: '6px',
+              background: '#ffe5e7',
+              color: '#be123c',
+              border: '1px solid #fecdd3',
+              padding: '0.75rem 0.9rem',
+              borderRadius: '10px',
               fontSize: '0.88rem',
-              marginBottom: '1.25rem',
+              fontWeight: '600',
+              marginBottom: '1.15rem',
               textAlign: 'center',
             }}
           >
@@ -89,23 +118,26 @@ const ForgotPassword = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: '600', color: '#334155', marginBottom: '0.4rem' }}>
-              Registered Email Address
+            <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: '700', color: '#1d3557', marginBottom: '0.38rem' }}>
+              Email Address
             </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
               style={{
                 width: '100%',
-                padding: '0.75rem',
-                borderRadius: '6px',
+                padding: '0.7rem 0.8rem',
+                borderRadius: '8px',
                 border: '1px solid #cbd5e1',
+                background: '#faf8f5',
+                color: '#1d3557',
                 boxSizing: 'border-box',
-                fontSize: '0.95rem',
+                fontSize: '0.94rem',
               }}
             />
           </div>
@@ -115,16 +147,16 @@ const ForgotPassword = () => {
             disabled={loading}
             style={{
               width: '100%',
-              padding: '0.8rem',
-              background: '#1d3557',
+              padding: '0.82rem',
+              background: '#e63946',
               color: '#ffffff',
               border: 'none',
-              borderRadius: '6px',
-              fontSize: '1rem',
+              borderRadius: '10px',
+              fontSize: '0.98rem',
               fontWeight: '700',
               cursor: loading ? 'not-allowed' : 'pointer',
-              marginTop: '0.5rem',
-              boxShadow: '0 4px 12px rgba(29, 53, 87, 0.25)',
+              marginTop: '0.35rem',
+              boxShadow: '0 4px 12px rgba(230, 57, 70, 0.22)',
             }}
           >
             {loading ? 'Sending link...' : 'Send Reset Link'}
@@ -133,14 +165,24 @@ const ForgotPassword = () => {
 
         <div
           style={{
-            marginTop: '1.8rem',
-            paddingTop: '1.2rem',
-            borderTop: '1px solid #f1f5f9',
+            marginTop: '1.5rem',
+            paddingTop: '1.1rem',
+            borderTop: '1px solid #e2e8f0',
             textAlign: 'center',
             fontSize: '0.88rem',
           }}
         >
-          <Link to="/login" style={{ color: '#e63946', textDecoration: 'none', fontWeight: '700' }}>
+          <Link
+            to="/login"
+            style={{
+              color: '#1d3557',
+              background: '#eef2ff',
+              padding: '0.32rem 0.75rem',
+              borderRadius: '8px',
+              textDecoration: 'none',
+              fontWeight: '700',
+            }}
+          >
             ← Back to Sign In
           </Link>
         </div>

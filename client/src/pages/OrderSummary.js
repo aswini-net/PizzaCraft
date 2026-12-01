@@ -42,9 +42,15 @@ const OrderSummary = () => {
 
   if (!state) {
     return (
-      <div style={{ padding: '2rem', textAlign: 'center' }}>
-        <h3>No active order details found.</h3>
-        <button onClick={() => navigate('/dashboard')}>Go to Menu</button>
+      <div style={{ maxWidth: '520px', margin: '2.5rem auto', padding: '2rem', textAlign: 'center', background: '#faf8f5', border: '1px solid #e2e8f0', borderRadius: '14px' }}>
+        <h3 style={{ marginTop: 0, color: '#1d3557' }}>No active order details found.</h3>
+        <button
+          type="button"
+          onClick={() => navigate('/dashboard')}
+          style={{ padding: '0.6rem 1.1rem', borderRadius: '8px', border: 'none', background: '#e63946', color: '#ffffff', fontWeight: '700', cursor: 'pointer' }}
+        >
+          Go to Menu
+        </button>
       </div>
     );
   }
@@ -165,174 +171,218 @@ const OrderSummary = () => {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '2rem auto', padding: '1.5rem', border: '1px solid #ddd', borderRadius: '8px' }}>
-      <h2>Order Summary</h2>
-      <hr />
+    <div style={{ maxWidth: '720px', margin: '1.75rem auto', padding: '0 1rem' }}>
+      <div
+        style={{
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
+          borderRadius: '14px',
+          padding: 'clamp(1rem, 3vw, 1.75rem)',
+          boxShadow: '0 2px 8px rgba(29, 53, 87, 0.05)',
+        }}
+      >
+        <h2 style={{ margin: '0 0 1rem 0', color: '#1d3557', fontSize: '1.45rem' }}>Order Summary</h2>
 
-      {/* Items Section */}
-      {orderItems.map((item, idx) => {
-        const qty = item.quantity || 1;
-        return (
-          <div key={item.cartKey || idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.6rem 0', borderBottom: '1px solid #f1f5f9' }}>
-            <div>
-              <strong>{item.name} (x{qty})</strong>
-              {item.type === 'custom' && (
-                <div style={{ fontSize: '0.85rem', color: '#555', marginTop: '0.2rem' }}>
-                  Base: {item.base?.name} · Sauce: {item.sauce?.name} · Cheese: {item.cheese?.name}
-                  {item.veggies?.length > 0 && (
-                    <div>Veggies: {item.veggies.map((v) => v.name).join(', ')}</div>
-                  )}
-                </div>
-              )}
-            </div>
-            <strong>₹{Number(item.price || 0) * qty}</strong>
-          </div>
-        );
-      })}
-
-      {/* Delivery Address Section */}
-      <div style={{ marginTop: '1.5rem', padding: '1rem', background: '#f8f9fa', borderRadius: '6px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h4 style={{ margin: 0 }}>Delivery Address</h4>
-          <button
-            type="button"
-            onClick={() => setShowAddForm(!showAddForm)}
-            style={{ background: 'transparent', border: 'none', color: '#1d3557', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.85rem' }}
-          >
-            {showAddForm ? 'Cancel' : '+ Add New Address'}
-          </button>
-        </div>
-
-        {showAddForm && (
-          <form onSubmit={handleAddAddress} style={{ marginTop: '0.75rem', display: 'grid', gap: '0.5rem' }}>
-            <input
-              type="text"
-              placeholder="Street / House No."
-              required
-              value={newAddr.street}
-              onChange={(e) => setNewAddr({ ...newAddr, street: e.target.value })}
-              style={{ padding: '0.45rem' }}
-            />
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <input
-                type="text"
-                placeholder="City"
-                required
-                value={newAddr.city}
-                onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-                style={{ flex: 1, padding: '0.45rem' }}
-              />
-              <input
-                type="text"
-                placeholder="State"
-                required
-                value={newAddr.state}
-                onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
-                style={{ flex: 1, padding: '0.45rem' }}
-              />
-              <input
-                type="text"
-                placeholder="Pincode"
-                required
-                value={newAddr.pincode}
-                onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })}
-                style={{ width: '100px', padding: '0.45rem' }}
-              />
-            </div>
-            {addrError && <p style={{ color: 'crimson', fontSize: '0.85rem', margin: 0 }}>{addrError}</p>}
-            <button type="submit" style={{ padding: '0.45rem', background: '#1d3557', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-              Save Address
-            </button>
-          </form>
-        )}
-
-        {!showAddForm && addresses.length > 0 && (
-          <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.5rem' }}>
-            {addresses.map((addr) => (
-              <label
-                key={addr._id}
+        {/* Items Section */}
+        <div style={{ background: '#faf8f5', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.85rem 1rem' }}>
+          {orderItems.map((item, idx) => {
+            const qty = item.quantity || 1;
+            return (
+              <div
+                key={item.cartKey || idx}
                 style={{
                   display: 'flex',
+                  justifyContent: 'space-between',
                   alignItems: 'flex-start',
-                  gap: '0.5rem',
-                  padding: '0.6rem',
-                  border: selectedAddressId === addr._id ? '2px solid #2a9d8f' : '1px solid #ccc',
-                  borderRadius: '4px',
-                  background: '#fff',
-                  cursor: 'pointer',
+                  gap: '0.75rem',
+                  padding: '0.6rem 0',
+                  borderBottom: idx < orderItems.length - 1 ? '1px solid #e2e8f0' : 'none',
                 }}
               >
-                <input
-                  type="radio"
-                  name="address"
-                  checked={selectedAddressId === addr._id}
-                  onChange={() => setSelectedAddressId(addr._id)}
-                  style={{ marginTop: '0.2rem' }}
-                />
-                <div style={{ fontSize: '0.9rem' }}>
-                  <strong>{addr.street}</strong>
-                  <div>{addr.city}, {addr.state} - {addr.pincode}</div>
+                <div>
+                  <strong style={{ color: '#1d3557' }}>{item.name} (x{qty})</strong>
+                  {item.type === 'custom' && (
+                    <div style={{ fontSize: '0.84rem', color: '#475569', marginTop: '0.2rem' }}>
+                      Base: {item.base?.name} · Sauce: {item.sauce?.name} · Cheese: {item.cheese?.name}
+                      {item.veggies?.length > 0 && (
+                        <div>Veggies: {item.veggies.map((v) => v.name).join(', ')}</div>
+                      )}
+                    </div>
+                  )}
                 </div>
-              </label>
-            ))}
+                <strong style={{ color: '#1d3557' }}>₹{Number(item.price || 0) * qty}</strong>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Delivery Address Section */}
+        <div style={{ marginTop: '1.15rem', padding: '1rem 1.1rem', background: '#eef2ff', border: '1px solid #dbeafe', borderRadius: '12px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+            <h4 style={{ margin: 0, color: '#1d3557' }}>Delivery Address</h4>
+            <button
+              type="button"
+              onClick={() => setShowAddForm(!showAddForm)}
+              style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0.35rem 0.7rem', color: '#1d3557', cursor: 'pointer', fontWeight: '700', fontSize: '0.82rem' }}
+            >
+              {showAddForm ? 'Cancel' : '+ Add New Address'}
+            </button>
+          </div>
+
+          {showAddForm && (
+            <form onSubmit={handleAddAddress} style={{ marginTop: '0.8rem', display: 'grid', gap: '0.55rem' }}>
+              <input
+                type="text"
+                placeholder="Street / House No."
+                required
+                value={newAddr.street}
+                onChange={(e) => setNewAddr({ ...newAddr, street: e.target.value })}
+                style={{ padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
+              />
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <input
+                  type="text"
+                  placeholder="City"
+                  required
+                  value={newAddr.city}
+                  onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
+                  style={{ flex: '1 1 130px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
+                />
+                <input
+                  type="text"
+                  placeholder="State"
+                  required
+                  value={newAddr.state}
+                  onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
+                  style={{ flex: '1 1 130px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
+                />
+                <input
+                  type="text"
+                  placeholder="Pincode"
+                  required
+                  value={newAddr.pincode}
+                  onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })}
+                  style={{ flex: '0 1 110px', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
+                />
+              </div>
+              {addrError && <p style={{ color: '#be123c', fontSize: '0.85rem', margin: 0 }}>{addrError}</p>}
+              <button
+                type="submit"
+                style={{ padding: '0.55rem', background: '#1d3557', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700' }}
+              >
+                Save Address
+              </button>
+            </form>
+          )}
+
+          {!showAddForm && addresses.length > 0 && (
+            <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.5rem' }}>
+              {addresses.map((addr) => {
+                const isSelected = selectedAddressId === addr._id;
+                return (
+                  <label
+                    key={addr._id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.55rem',
+                      padding: '0.7rem 0.8rem',
+                      border: isSelected ? '2px solid #e63946' : '1px solid #e2e8f0',
+                      borderRadius: '10px',
+                      background: isSelected ? '#fff1f2' : '#ffffff',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="radio"
+                      name="address"
+                      checked={isSelected}
+                      onChange={() => setSelectedAddressId(addr._id)}
+                      style={{ marginTop: '0.2rem' }}
+                    />
+                    <div style={{ fontSize: '0.9rem', color: '#1d3557' }}>
+                      <strong>{addr.street}</strong>
+                      <div style={{ color: '#475569' }}>{addr.city}, {addr.state} - {addr.pincode}</div>
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
+          )}
+
+          {!showAddForm && addresses.length === 0 && (
+            <p style={{ color: '#475569', fontSize: '0.85rem', margin: '0.55rem 0 0 0' }}>
+              No saved addresses. Click above to add one!
+            </p>
+          )}
+        </div>
+
+        {/* Coupon Section */}
+        <div style={{ marginTop: '1rem', padding: '1rem 1.1rem', background: '#faf8f5', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
+          <h4 style={{ margin: 0, color: '#1d3557' }}>Apply Promo Coupon</h4>
+          <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.6rem', flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              placeholder="e.g. FIRST50, PIZZA20"
+              value={couponInput}
+              onChange={(e) => setCouponInput(e.target.value)}
+              style={{ flex: '1 1 180px', padding: '0.5rem 0.7rem', textTransform: 'uppercase', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff' }}
+            />
+            <button
+              type="button"
+              onClick={handleApplyCoupon}
+              style={{ padding: '0.5rem 1rem', background: '#1d3557', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700' }}
+            >
+              Apply
+            </button>
+          </div>
+          {couponError && <p style={{ color: '#be123c', fontSize: '0.85rem', margin: '0.45rem 0 0 0' }}>{couponError}</p>}
+          {appliedCoupon && (
+            <p style={{ color: '#15803d', background: '#dcfce7', padding: '0.35rem 0.65rem', borderRadius: '8px', fontSize: '0.84rem', margin: '0.55rem 0 0 0', fontWeight: '600' }}>
+              Coupon <strong>{appliedCoupon}</strong> applied! ({COUPONS[appliedCoupon].label})
+            </p>
+          )}
+        </div>
+
+        <hr style={{ margin: '1.35rem 0', border: 'none', borderTop: '1px solid #e2e8f0' }} />
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.45rem', color: '#475569' }}>
+          <span>Subtotal:</span>
+          <span>₹{baseTotal}</span>
+        </div>
+
+        {discount > 0 && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#15803d', fontWeight: '600', marginBottom: '0.45rem' }}>
+            <span>Discount:</span>
+            <span>-₹{discount}</span>
           </div>
         )}
 
-        {!showAddForm && addresses.length === 0 && (
-          <p style={{ color: '#666', fontSize: '0.85rem', margin: '0.5rem 0 0 0' }}>No saved addresses. Click above to add one!</p>
-        )}
-      </div>
-
-      {/* Coupon Section */}
-      <div style={{ marginTop: '1rem', padding: '1rem', background: '#f8f9fa', borderRadius: '6px' }}>
-        <h4 style={{ margin: 0 }}>Apply Promo Coupon</h4>
-        <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
-          <input
-            type="text"
-            placeholder="e.g. FIRST50, PIZZA20"
-            value={couponInput}
-            onChange={(e) => setCouponInput(e.target.value)}
-            style={{ flex: 1, padding: '0.5rem', textTransform: 'uppercase' }}
-          />
-          <button type="button" onClick={handleApplyCoupon} style={{ padding: '0.5rem 1rem', background: '#1d3557', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-            Apply
-          </button>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.28rem', fontWeight: '700', color: '#1d3557', marginTop: '0.35rem' }}>
+          <span>Total Payable:</span>
+          <span>₹{finalPayable}</span>
         </div>
-        {couponError && <p style={{ color: 'crimson', fontSize: '0.85rem', margin: '0.4rem 0 0 0' }}>{couponError}</p>}
-        {appliedCoupon && (
-          <p style={{ color: 'seagreen', fontSize: '0.85rem', margin: '0.4rem 0 0 0' }}>
-            Coupon <strong>{appliedCoupon}</strong> applied! ({COUPONS[appliedCoupon].label})
-          </p>
-        )}
+
+        <button
+          type="button"
+          onClick={handlePayment}
+          disabled={loading}
+          style={{
+            width: '100%',
+            marginTop: '1.35rem',
+            padding: '0.85rem',
+            background: '#e63946',
+            color: '#ffffff',
+            fontSize: '1rem',
+            border: 'none',
+            borderRadius: '10px',
+            cursor: 'pointer',
+            fontWeight: '700',
+          }}
+        >
+          {loading ? 'Processing...' : `Pay ₹${finalPayable} via Razorpay`}
+        </button>
       </div>
-
-      <hr style={{ margin: '1.5rem 0' }} />
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-        <span>Subtotal:</span>
-        <span>₹{baseTotal}</span>
-      </div>
-
-      {discount > 0 && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', color: 'seagreen', marginBottom: '0.5rem' }}>
-          <span>Discount:</span>
-          <span>-₹{discount}</span>
-        </div>
-      )}
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.3rem', fontWeight: 'bold' }}>
-        <span>Total Payable:</span>
-        <span>₹{finalPayable}</span>
-      </div>
-
-      <button
-        type="button"
-        onClick={handlePayment}
-        disabled={loading}
-        style={{ width: '100%', marginTop: '1.5rem', padding: '0.8rem', background: '#e63946', color: '#fff', fontSize: '1rem', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-      >
-        {loading ? 'Processing...' : `Pay ₹${finalPayable} via Razorpay`}
-      </button>
     </div>
   );
 };

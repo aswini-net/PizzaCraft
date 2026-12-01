@@ -34,6 +34,8 @@ const VEGGIES = [
   { id: 'v6', name: 'Sweet Corn', price: 25 },
 ];
 
+const STEP_LABELS = ['Base', 'Sauce', 'Cheese', 'Veggies'];
+
 const CustomPizza = () => {
   const [step, setStep] = useState(1);
   const [qty, setQty] = useState(1);
@@ -111,116 +113,314 @@ const CustomPizza = () => {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '2rem auto', padding: '1.5rem', border: '1px solid #ddd', borderRadius: '8px' }}>
-      <h2>Custom Pizza Builder</h2>
-      <p style={{ color: '#666' }}>Step {step} of 4</p>
-
-      {step === 1 && (
-        <div>
-          <h4>Step 1: Choose Your Base</h4>
-          {BASES.map((b) => (
-            <button
-              key={b.id}
-              onClick={() => setPizza({ ...pizza, base: b })}
-              style={{ display: 'block', width: '100%', textAlign: 'left', padding: '0.8rem', margin: '0.5rem 0', background: pizza.base?.id === b.id ? '#e0e1dd' : '#fff', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer' }}
-            >
-              <strong>{b.name}</strong> — ₹{b.price}
-            </button>
-          ))}
+    <div style={{ maxWidth: '720px', margin: '1.75rem auto', padding: '0 1rem' }}>
+      <div
+        style={{
+          background: '#faf8f5',
+          border: '1px solid #e2e8f0',
+          borderRadius: '14px',
+          padding: 'clamp(1rem, 3vw, 1.75rem)',
+          boxShadow: '0 2px 8px rgba(29, 53, 87, 0.05)',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
+          <div>
+            <h2 style={{ margin: 0, color: '#1d3557', fontSize: '1.45rem' }}>Custom Pizza Builder</h2>
+            <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.88rem' }}>
+              Step {step} of 4 · Craft your crust, sauce, cheese, and toppings
+            </p>
+          </div>
+          <span
+            style={{
+              padding: '0.28rem 0.7rem',
+              borderRadius: '999px',
+              background: '#eef2ff',
+              color: '#1d3557',
+              fontSize: '0.8rem',
+              fontWeight: '700',
+            }}
+          >
+            {STEP_LABELS[step - 1]}
+          </span>
         </div>
-      )}
 
-      {step === 2 && (
-        <div>
-          <h4>Step 2: Choose Your Sauce</h4>
-          {SAUCES.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => setPizza({ ...pizza, sauce: s })}
-              style={{ display: 'block', width: '100%', textAlign: 'left', padding: '0.8rem', margin: '0.5rem 0', background: pizza.sauce?.id === s.id ? '#e0e1dd' : '#fff', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer' }}
-            >
-              <strong>{s.name}</strong> — ₹{s.price}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {step === 3 && (
-        <div>
-          <h4>Step 3: Choose Your Cheese</h4>
-          {CHEESES.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setPizza({ ...pizza, cheese: c })}
-              style={{ display: 'block', width: '100%', textAlign: 'left', padding: '0.8rem', margin: '0.5rem 0', background: pizza.cheese?.id === c.id ? '#e0e1dd' : '#fff', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer' }}
-            >
-              <strong>{c.name}</strong> — ₹{c.price}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {step === 4 && (
-        <div>
-          <h4>Step 4: Choose Vegetables (Multiple allowed)</h4>
-          {VEGGIES.map((v) => {
-            const isSelected = pizza.veggies.some((item) => item.id === v.id);
+        {/* Step Pills */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.45rem', marginBottom: '1.35rem' }}>
+          {STEP_LABELS.map((label, index) => {
+            const stepNum = index + 1;
+            const active = step === stepNum;
+            const completed = step > stepNum;
             return (
-              <label key={v.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem', border: '1px solid #eee', marginBottom: '0.5rem', borderRadius: '4px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={isSelected} onChange={() => toggleVeggie(v)} />
-                {v.name} (+₹{v.price})
-              </label>
+              <button
+                key={label}
+                type="button"
+                onClick={() => setStep(stepNum)}
+                style={{
+                  padding: '0.45rem 0.65rem',
+                  borderRadius: '8px',
+                  border: `1px solid ${active ? '#1d3557' : completed ? '#bbf7d0' : '#e2e8f0'}`,
+                  background: active ? '#1d3557' : completed ? '#dcfce7' : '#ffffff',
+                  color: active ? '#ffffff' : completed ? '#15803d' : '#475569',
+                  fontSize: '0.82rem',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                }}
+              >
+                {stepNum}. {label}
+              </button>
             );
           })}
+        </div>
 
-          <div style={{ marginTop: '1.25rem', padding: '0.75rem', background: '#f8f9fa', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span>Select Quantity:</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} style={{ width: '30px', height: '30px', cursor: 'pointer' }}>
-                -
-              </button>
-              <span style={{ fontWeight: 'bold', minWidth: '20px', textAlign: 'center' }}>{qty}</span>
-              <button type="button" onClick={() => setQty((q) => q + 1)} style={{ width: '30px', height: '30px', cursor: 'pointer' }}>
-                +
-              </button>
+        {step === 1 && (
+          <div>
+            <h4 style={{ margin: '0 0 0.75rem 0', color: '#1d3557' }}>Step 1: Choose Your Base</h4>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.65rem' }}>
+              {BASES.map((b) => {
+                const selected = pizza.base?.id === b.id;
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setPizza({ ...pizza, base: b })}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      width: '100%',
+                      textAlign: 'left',
+                      padding: '0.85rem 1rem',
+                      background: selected ? '#fff1f2' : '#ffffff',
+                      border: selected ? '2px solid #e63946' : '1px solid #e2e8f0',
+                      borderRadius: '10px',
+                      color: '#1d3557',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <strong>{b.name}</strong>
+                    <span style={{ fontWeight: '700', color: selected ? '#e63946' : '#334155' }}>₹{b.price}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <hr style={{ margin: '1.5rem 0' }} />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
-        <h3>Total: ₹{totalAmount}</h3>
-        <div>
-          {step > 1 && (
-            <button onClick={() => setStep(step - 1)} style={{ padding: '0.6rem 1.2rem', marginRight: '0.5rem', cursor: 'pointer' }}>
-              Back
-            </button>
-          )}
-          {step < 4 ? (
-            <button
-              disabled={(step === 1 && !pizza.base) || (step === 2 && !pizza.sauce) || (step === 3 && !pizza.cheese)}
-              onClick={() => setStep(step + 1)}
-              style={{ padding: '0.6rem 1.2rem', background: '#2a9d8f', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
-            >
-              Next
-            </button>
-          ) : (
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button
-                onClick={handleAddToCart}
-                style={{ padding: '0.6rem 1rem', background: '#2a9d8f', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-              >
-                Add to Cart
-              </button>
-              <button
-                onClick={handleDirectCheckout}
-                style={{ padding: '0.6rem 1rem', background: '#e63946', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-              >
-                Buy Now
-              </button>
+        {step === 2 && (
+          <div>
+            <h4 style={{ margin: '0 0 0.75rem 0', color: '#1d3557' }}>Step 2: Choose Your Sauce</h4>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.65rem' }}>
+              {SAUCES.map((s) => {
+                const selected = pizza.sauce?.id === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setPizza({ ...pizza, sauce: s })}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      width: '100%',
+                      textAlign: 'left',
+                      padding: '0.85rem 1rem',
+                      background: selected ? '#fff1f2' : '#ffffff',
+                      border: selected ? '2px solid #e63946' : '1px solid #e2e8f0',
+                      borderRadius: '10px',
+                      color: '#1d3557',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <strong>{s.name}</strong>
+                    <span style={{ fontWeight: '700', color: selected ? '#e63946' : '#334155' }}>₹{s.price}</span>
+                  </button>
+                );
+              })}
             </div>
-          )}
+          </div>
+        )}
+
+        {step === 3 && (
+          <div>
+            <h4 style={{ margin: '0 0 0.75rem 0', color: '#1d3557' }}>Step 3: Choose Your Cheese</h4>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.65rem' }}>
+              {CHEESES.map((c) => {
+                const selected = pizza.cheese?.id === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setPizza({ ...pizza, cheese: c })}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      width: '100%',
+                      textAlign: 'left',
+                      padding: '0.85rem 1rem',
+                      background: selected ? '#fff1f2' : '#ffffff',
+                      border: selected ? '2px solid #e63946' : '1px solid #e2e8f0',
+                      borderRadius: '10px',
+                      color: '#1d3557',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <strong>{c.name}</strong>
+                    <span style={{ fontWeight: '700', color: selected ? '#e63946' : '#334155' }}>₹{c.price}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {step === 4 && (
+          <div>
+            <h4 style={{ margin: '0 0 0.75rem 0', color: '#1d3557' }}>Step 4: Choose Vegetables (Multiple allowed)</h4>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.6rem' }}>
+              {VEGGIES.map((v) => {
+                const isSelected = pizza.veggies.some((item) => item.id === v.id);
+                return (
+                  <label
+                    key={v.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '0.5rem',
+                      padding: '0.7rem 0.85rem',
+                      border: isSelected ? '2px solid #e63946' : '1px solid #e2e8f0',
+                      background: isSelected ? '#fff1f2' : '#ffffff',
+                      borderRadius: '10px',
+                      cursor: 'pointer',
+                      color: '#1d3557',
+                      fontSize: '0.9rem',
+                    }}
+                  >
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <input type="checkbox" checked={isSelected} onChange={() => toggleVeggie(v)} />
+                      <strong>{v.name}</strong>
+                    </span>
+                    <span style={{ color: '#475569', fontWeight: '600' }}>+₹{v.price}</span>
+                  </label>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                marginTop: '1.15rem',
+                padding: '0.85rem 1rem',
+                background: '#eef2ff',
+                borderRadius: '10px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+              }}
+            >
+              <span style={{ fontWeight: '600', color: '#1d3557' }}>Select Quantity:</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  style={{ width: '32px', height: '32px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#1d3557', fontWeight: '700', cursor: 'pointer' }}
+                >
+                  -
+                </button>
+                <span style={{ fontWeight: '700', minWidth: '24px', textAlign: 'center', color: '#1d3557' }}>{qty}</span>
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => q + 1)}
+                  style={{ width: '32px', height: '32px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#1d3557', fontWeight: '700', cursor: 'pointer' }}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <hr style={{ margin: '1.4rem 0', border: 'none', borderTop: '1px solid #e2e8f0' }} />
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.85rem' }}>
+          <div>
+            <div style={{ fontSize: '0.8rem', color: '#64748b' }}>Unit Price: ₹{unitTotal} × {qty}</div>
+            <h3 style={{ margin: '0.1rem 0 0 0', color: '#1d3557', fontSize: '1.25rem' }}>Total: ₹{totalAmount}</h3>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+            {step > 1 && (
+              <button
+                type="button"
+                onClick={() => setStep(step - 1)}
+                style={{
+                  padding: '0.6rem 1.1rem',
+                  borderRadius: '8px',
+                  border: '1px solid #cbd5e1',
+                  background: '#ffffff',
+                  color: '#1d3557',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                }}
+              >
+                Back
+              </button>
+            )}
+            {step < 4 ? (
+              <button
+                type="button"
+                disabled={(step === 1 && !pizza.base) || (step === 2 && !pizza.sauce) || (step === 3 && !pizza.cheese)}
+                onClick={() => setStep(step + 1)}
+                style={{
+                  padding: '0.6rem 1.25rem',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: '#1d3557',
+                  color: '#ffffff',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  opacity: ((step === 1 && !pizza.base) || (step === 2 && !pizza.sauce) || (step === 3 && !pizza.cheese)) ? 0.5 : 1,
+                }}
+              >
+                Next
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  style={{
+                    padding: '0.6rem 1.05rem',
+                    borderRadius: '8px',
+                    border: '1px solid #1d3557',
+                    background: '#ffffff',
+                    color: '#1d3557',
+                    fontWeight: '700',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Add to Cart
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDirectCheckout}
+                  style={{
+                    padding: '0.6rem 1.15rem',
+                    borderRadius: '8px',
+                    border: 'none',
+                    background: '#e63946',
+                    color: '#ffffff',
+                    fontWeight: '700',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Buy Now
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>

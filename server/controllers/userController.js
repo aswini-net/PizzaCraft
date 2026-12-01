@@ -148,11 +148,21 @@ const getFavorites = async (req, res) => {
 const addFavorite = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
-    const { pizzaId, name, price, description, type, image, base, sauce, cheese, veggies } = req.body;
+    if (!user) return res.status(404).json({ message: 'User not found.' });
 
-    const exists = user.favorites.some((f) => f.name === name);
+    const { pizzaId, name, price, description, type, image, base, sauce, cheese, veggies } = req.body;
+    const normalizedName = String(name || '').trim().toLowerCase();
+    const normalizedPizzaId = pizzaId ? String(pizzaId).trim().toLowerCase() : '';
+
+    const exists = (user.favorites || []).some((f) => {
+      const favName = String(f.name || '').trim().toLowerCase();
+      const favPizzaId = f.pizzaId ? String(f.pizzaId).trim().toLowerCase() : '';
+      return (normalizedName && favName === normalizedName) ||
+        (normalizedPizzaId && favPizzaId === normalizedPizzaId);
+    });
+
     if (exists) {
-      return res.status(400).json({ message: 'Pizza is already in your favorites.' });
+      return res.status(200).json(user.favorites);
     }
 
     user.favorites.push({
@@ -179,7 +189,18 @@ const addFavorite = async (req, res) => {
 const removeFavorite = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
-    user.favorites = user.favorites.filter((f) => f._id.toString() !== req.params.favoriteId);
+    if (!user) return res.status(404).json({ message: 'User not found.' });
+
+    const target = String(req.params.favoriteId || '').trim().toLowerCase();
+
+    user.favorites = (user.favorites || []).filter((f) => {
+      const subDocId = f._id ? String(f._id).trim().toLowerCase() : '';
+      const favPizzaId = f.pizzaId ? String(f.pizzaId).trim().toLowerCase() : '';
+      const favName = f.name ? String(f.name).trim().toLowerCase() : '';
+
+      return subDocId !== target && favPizzaId !== target && favName !== target;
+    });
+
     await user.save();
     return res.status(200).json(user.favorites);
   } catch (error) {
